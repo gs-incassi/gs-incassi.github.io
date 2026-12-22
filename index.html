@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>GS-INCASSI</title>
+<meta name="description" content="Gli incassi delle tue gettoniere, sul telefono.">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300463c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd166'/%3E%3Cpath d='M16 11v10' stroke='%237d5208' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar1" id="barra" hidden><span class="brand">GS-INCASSI</span><nav id="menu" aria-label="Pagine"><a href="#gestione">Gestione</a><a href="#incassi">Incassi</a></nav><button class="out" id="esci">Esci</button></header>
+<main>
+<noscript><p class="w">Per usare il sito attiva JavaScript nel browser.</p></noscript>
+
+<section id="carica" data-v><div class="w"><p>Caricamento...</p></div></section>
+
+<section id="benvenuto" data-v hidden><div class="hero">
+  <svg class="pic" viewBox="0 0 400 330" role="img" aria-label="Una moneta entra nella gettoniera e l'incasso appare sul telefono">
+    <defs><linearGradient id="m" x2="1"><stop stop-color="#dfe6e3"/><stop offset="1" stop-color="#a9b8b3"/></linearGradient><linearGradient id="o" x2="1" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a52c"/></linearGradient></defs>
+    <ellipse cx="200" cy="312" rx="180" ry="12" fill="#00332b"/>
+    <rect x="42" y="66" width="168" height="244" rx="14" fill="url(#m)"/><path d="M182 66h14a14 14 0 0 1 14 14v216a14 14 0 0 1-14 14h-14z" fill="#8a9b95"/>
+    <rect x="62" y="88" width="104" height="92" rx="10" fill="#22332e"/><rect x="108" y="102" width="12" height="64" rx="6" fill="#050b09"/>
+    <circle cx="74" cy="100" r="3" fill="#90a39c"/><circle cx="154" cy="100" r="3" fill="#90a39c"/><circle cx="74" cy="168" r="3" fill="#90a39c"/><circle cx="154" cy="168" r="3" fill="#90a39c"/>
+    <rect x="70" y="214" width="88" height="62" rx="8" fill="#22332e"/><path d="M78 226h72v42H78z" fill="#0d1815"/>
+    <g transform="rotate(-14 114 50)"><circle cx="114" cy="48" r="38" fill="#b97f16"/><circle cx="111" cy="46" r="38" fill="url(#o)"/><circle cx="111" cy="46" r="28" fill="none" stroke="#b97f16" stroke-width="3"/><text x="111" y="60" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="40" fill="#7d5208">€</text></g>
+    <path d="M222 118q14-14 28 0M214 106q22-22 44 0M206 94q30-30 60 0" transform="translate(-8 16)" fill="none" stroke="#ff6f59" stroke-width="6" stroke-linecap="round"/>
+    <rect x="262" y="84" width="118" height="226" rx="20" fill="#0a1512"/><rect x="270" y="93" width="102" height="208" rx="13" fill="#fff"/>
+    <text x="281" y="122" font-family="Inter,sans-serif" font-size="13" fill="#51635e">Incasso oggi</text><text x="280" y="150" font-family="Inter Tight,sans-serif" font-weight="700" font-size="20" fill="#00463c">48,50 €</text>
+    <g fill="#00463c"><rect x="281" y="240" width="12" height="42" rx="2"/><rect x="298" y="222" width="12" height="60" rx="2"/><rect x="315" y="232" width="12" height="50" rx="2"/><rect x="332" y="204" width="12" height="78" rx="2"/></g><rect x="349" y="180" width="12" height="102" rx="2" fill="#ff6f59"/>
+  </svg>
+  <div><p class="brand">GS-INCASSI</p><h1 style="margin:8px 0 22px">Gli incassi della tua gettoniera, sul telefono</h1>
+    <div class="two"><a class="btn" href="#accedi">Accedi</a><a class="btn w1" href="#registrati">Registrati</a></div>
+    <a class="btn tut" href="#tutorial"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#00463c"/><path d="M20 15l18 11-18 11z" fill="#e6f5c8"/></svg><span><b>Tutorial registrazione</b>8 passi con le immagini</span></a>
+  </div></div></section>
+
+<section id="tutorial" data-v hidden><div class="w">
+  <div class="th"><a href="#benvenuto">Torna all'inizio</a><h1>Come iniziare, passo per passo</h1><p class="mut">Tieni vicino il cartoncino della gettoniera e la password del tuo WiFi.</p></div>
+  <ol class="steps" id="steps" tabindex="0" aria-label="Passi del tutorial"></ol>
+  <div class="ctl"><button id="prev">Indietro</button><div><div class="bar"><i id="pi"></i></div><p id="pn" class="mut" style="text-align:center;font-size:14px;margin-top:5px" aria-live="polite"></p></div><button class="pri" id="next">Avanti</button></div>
+  <div class="end" id="tend"><a class="btn pri" href="#registrati">Crea il tuo account</a><a class="btn" href="#accedi">Ho già un account</a></div>
+  <div class="help"><h2>Se qualcosa non va</h2><dl>
+    <div><dt>La pagina del WiFi non si apre</dt><dd>Resta collegato alla rete GETTONIERA, apri il browser e scrivi 192.168.4.1</dd></div>
+    <div><dt>La luce blu lampeggia molto veloce</dt><dd>La gettoniera non trova il WiFi. Controlla che il router sia acceso. Se non lo trova per 3 minuti, la rete GETTONIERA ricompare.</dd></div>
+    <div><dt>Hai sbagliato la password del WiFi</dt><dd>Aspetta 3 minuti: la rete GETTONIERA ricompare e puoi ripetere dal passo 4.</dd></div>
+    <div><dt>Hai cambiato router o WiFi</dt><dd>Tieni premuto il tasto BOOT del modulo per 3 secondi e ripeti dal passo 4.</dd></div></dl></div>
+</div></section>
+
+<section id="registrati" data-v hidden><div class="w"><form class="form" id="freg"><a href="#benvenuto">Torna all'inizio</a><h1>Crea il tuo account</h1><p class="note" data-qr hidden>Abbiamo letto il codice della tua gettoniera. La aggiungiamo appena sei registrato.</p>
+  <label>Nome o attività<input id="rn" autocomplete="organization" maxlength="80" required></label><label>Email<input id="re" type="email" autocomplete="username" required></label><label>Scegli una password<input id="rp" type="password" autocomplete="new-password" minlength="8" required><small class="mut" style="font-weight:400">Almeno 8 caratteri</small></label>
+  <p class="err" id="rerr" role="alert"></p><button class="pri">Registrati</button><p class="mut">Hai già un account? <a href="#accedi">Accedi</a></p></form></div></section>
+
+<section id="accedi" data-v hidden><div class="w"><form class="form" id="facc"><a href="#benvenuto">Torna all'inizio</a><h1>Accedi</h1><p class="note" data-qr hidden>Abbiamo letto il codice della tua gettoniera. La aggiungiamo appena entri.</p>
+  <label>Email<input id="ae" type="email" autocomplete="username" required></label><label>Password<input id="ap" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="aerr" role="alert"></p><button class="pri">Accedi</button><p class="mut"><a href="#password">Password dimenticata?</a></p><p class="mut">Prima volta? <a href="#registrati">Registrati</a></p></form></div></section>
+
+<section id="password" data-v hidden><div class="w"><form class="form" id="fpwd"><a href="#accedi">Torna ad Accedi</a><h1>Password dimenticata</h1><p>Scrivi la tua email: ti mandiamo un link per sceglierne una nuova.</p>
+  <label>Email<input id="pe" type="email" autocomplete="username" required></label><p id="perr" role="alert"></p><button class="pri">Manda il link</button></form></div></section>
+
+<section id="nuova-password" data-v hidden><div class="w"><form class="form" id="fnew"><h1>Scegli la nuova password</h1>
+  <label>Nuova password<input id="np" type="password" autocomplete="new-password" minlength="8" required><small class="mut" style="font-weight:400">Almeno 8 caratteri</small></label><p class="err" id="nerr" role="alert"></p><button class="pri">Salva</button></form></div></section>
+
+<section id="incassi" data-v hidden><div class="w dash">
+  <div class="top"><div><p class="mut" id="chi"></p><h1 id="titolo">I tuoi incassi</h1></div><button id="add" class="pri">Aggiungi gettoniera</button></div>
+  <p class="err" id="errd" role="alert"></p>
+  <div id="vuoto" class="empty" hidden><h2 style="margin:0">Manca solo la gettoniera</h2><p>Collegala al WiFi, poi inquadra di nuovo il QR del cartoncino.</p><button class="pri" id="add2">Aggiungi la prima gettoniera</button><a href="#tutorial">Come si collega al WiFi</a></div>
+  <div id="pieno" hidden>
+    <div class="seg" id="per" style="margin-bottom:12px"></div>
+    <div class="date" id="date" hidden><label>Dal<input type="date" id="d1"></label><label>Al<input type="date" id="d2"></label></div>
+    <div class="sum"><div class="nums" id="nums"></div><div class="chw"><p id="cht"></p><div class="ch" id="ch" role="img"></div></div></div>
+    <div id="mie"><h2>Le tue gettoniere</h2><p id="al" style="margin:-4px 0 12px"></p><div class="gs" id="gs"></div></div>
+    <h2 id="lt">Ultime monete</h2><table><thead><tr><th>Quando</th><th>Gettoniera</th><th>Impulsi</th><th>Importo</th></tr></thead><tbody id="tb"></tbody></table>
+    <p class="mut" id="nora" style="font-size:14px;margin-top:8px" hidden>* Ora di arrivo: il modulo non aveva ancora l'ora esatta.</p>
+    <div class="end"><button id="altre" hidden>Mostra altre</button><button id="csv">Scarica per Excel</button></div>
+  </div></div></section>
+
+<section id="gestione" data-v hidden><div class="w dash"><p class="mut">Questa pagina la vedi solo tu</p><h1>Tutte le gettoniere</h1>
+  <p style="margin:10px 0 18px;max-width:62ch">Quando spedisci scrivi a chi la mandi: se un cliente perde il cartoncino, cerchi il suo nome e trovi il codice.</p>
+  <label style="max-width:420px">Cerca nome, locale, città, telefono, email o codice<input id="q" type="search" autocomplete="off"></label>
+  <div class="seg" id="fl" style="margin-top:14px"><button data-f="" aria-pressed="true">Tutte</button><button data-f="linea" aria-pressed="false">In linea</button><button data-f="fuori" aria-pressed="false">Non in linea</button><button data-f="libere" aria-pressed="false">Senza cliente</button></div>
+  <p class="mut" id="qn" style="margin-top:12px" aria-live="polite"></p><div class="ad" id="ad"></div><div class="end"><button id="piu" hidden>Mostra altre</button></div></div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt">Aggiungi gettoniera</h2><label>Codice sul cartoncino<input id="dc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required></label><label>Che nome vuoi darle?<input id="dn" maxlength="60" placeholder="Es. Lavatrice 1" required></label><p class="err" id="derr" role="alert"></p><button class="pri">Aggiungi</button><button type="button" data-x>Annulla</button></form></dialog>
+
+<dialog id="sp" aria-labelledby="st"><form id="sf"><h2 id="st">A chi la mandi?</h2><label>Nome e cognome<input id="s-nome" maxlength="80" required></label><label>Locale<input id="s-locale" maxlength="80"></label><label>Città<input id="s-citta" maxlength="60"></label><label>Telefono<input id="s-telefono" inputmode="tel" maxlength="30"></label><label>Note<input id="s-note" maxlength="200"></label><label class="chk" id="szl"><input type="checkbox" id="sz"><span>Cancella il mio WiFi dal modulo, così arriva pronto per il cliente (entro 1 minuto)</span></label><p class="err" id="serr" role="alert"></p><button class="pri">Salva</button><button type="button" data-x>Annulla</button></form></dialog>
+
+<dialog id="set" aria-labelledby="zt"><form id="zf" novalidate><div><h2 id="zt">Impostazioni</h2><p class="mut" id="zn"></p></div>
+<label>Nome<input id="znome" maxlength="60" placeholder="Es. Lavatrice 1"></label>
+<label>Valore di un impulso (€)<input id="zv" inputmode="decimal" readonly><small>Le nostre gettoniere partono da 0,10 €. Tocca per modificare.</small></label>
+<div class="conv" id="zc" aria-live="polite"></div>
+<label>Pausa tra una moneta e l'altra (millisecondi)<input id="zm" inputmode="numeric" readonly><small>Impulsi più vicini di così contano come una sola moneta. Tocca per modificare.</small></label>
+<p class="err" id="ze" role="alert"></p>
+<button class="pri">Salva</button><button type="button" data-x>Annulla</button><button type="button" class="dan" id="zw">Cambia WiFi del modulo</button></form></dialog>
+
+<dialog id="warn" aria-labelledby="wt" aria-describedby="wd"><div style="display:grid;gap:14px"><h2 id="wt">Attenzione, prima di modificare</h2>
+<div id="wd" style="display:grid;gap:12px"><p>Se cambi gli impulsi qui, devi cambiarli anche sulla gettoniera, seguendo le istruzioni fornite dai collaboratori di Gettoniera Shop. Altrimenti gli incassi che vedi saranno sbagliati.</p><p>Per informazioni o dubbi chiama il numero<br><a href="tel:3400095136">340 00 951 36</a></p><p><b>Sei sicuro di voler modificare i dati?</b></p></div>
+<button class="pri" id="wy">Conferma e prosegui</button><button data-x id="wn">Annulla</button></div></dialog>
+
+<dialog id="inf" aria-labelledby="it"><div style="display:grid;gap:14px"><h2 id="it">Dispositivo non in linea</h2><p>Se il dispositivo risulta non in linea, potrebbe mancare il WiFi o la corrente alla macchina.</p><p class="mut" id="iu"></p><button class="pri" data-x>Ho capito</button></div></dialog>
+
+<dialog id="ask" aria-labelledby="at"><form id="af"><h2 id="at"></h2><p id="ax"></p><p class="err" id="aerr2" role="alert"></p><button class="pri" id="ay"></button><button type="button" data-x>Annulla</button></form></dialog>
+
+<dialog id="car" aria-label="Cartoncino" style="width:min(460px,94vw)"><div style="display:grid;gap:16px"><div class="foglio" id="foglio" style="padding:14px;border-radius:12px"></div><button class="pri" id="cst">Stampa</button><button data-x>Chiudi</button></div></dialog>
+
+<div id="toast" role="status" hidden></div>
+<div id="stampa" class="foglio"></div>
+<script src="config.js"></script><script src="supabase.js"></script><script src="qrcode.js"></script><script src="tutorial.js"></script><script src="app.js"></script>
+</body></html>
