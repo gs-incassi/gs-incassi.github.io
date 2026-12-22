@@ -18,6 +18,10 @@ const mem = {
 };
 const soloCodice = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
 let codiceQr = soloCodice(mem.get("gs-codice"));
+// Guida WiFi: fin dove e' arrivato il cliente, per ogni codice ("-" = entrato senza QR)
+const P_ACCENDI = 2, P_FATTO = 4;    // passo 3 "Accendi la macchina"; dal passo 5 in poi il WiFi e' in mano al modulo
+const leggiJson = (k, v) => { try { return JSON.parse(mem.get(k)) ?? v; } catch { return v; } };
+const passoGuida = () => { const g = leggiJson("gs-guida", {}); return g.c === "-" || g.c === (codiceQr || "-") ? g.p || 0 : 0; };
 function leggiQr() {
   const m = location.hash.match(/^#c=([\w-]+)/);
   if (!m) return false;
@@ -62,7 +66,7 @@ function mostra() {
   else if (DENTRO.includes(v)) v = "accedi";
   const cambiata = v !== vista; vista = v;
   document.querySelectorAll("[data-v]").forEach((s) => s.hidden = s.id !== v);
-  $("barra").hidden = !utente || recupero; $("menu").hidden = !admin; $("tend").hidden = !!utente;
+  $("barra").hidden = !utente || recupero; $("menu").hidden = !admin; $("tend").hidden = !!utente; $("tdentro").hidden = !utente || admin;
   document.querySelectorAll("#menu a").forEach((a) => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.querySelectorAll("[data-qr]").forEach((p) => p.hidden = !codiceQr);
   window.GS_DENTRO = !!utente; dispatchEvent(new Event("gs-stato"));
@@ -83,7 +87,7 @@ invio("fpwd", "perr", async () => {
   $("perr").className = "ok"; $("perr").textContent = "Se esiste un account con questa email, tra poco arriva il link. Controlla anche nello spam.";
 });
 invio("fnew", "nerr", async () => { ok(await sb.auth.updateUser({ password: $("np").value })); $("np").value = ""; recupero = false; avviso("Password cambiata"); mostra(); });
-$("esci").onclick = async () => { history.replaceState(null, "", location.pathname); await sb.auth.signOut({ scope: "local" }); };
+$("esci").onclick = async () => { codiceQr = ""; mem.set("gs-codice", ""); history.replaceState(null, "", location.pathname); await sb.auth.signOut({ scope: "local" }); };
 
 async function entra(sessione) {
   const nuovo = sessione?.user || null;
@@ -91,25 +95,33 @@ async function entra(sessione) {
   if (canale) { sb.removeChannel(canale); canale = null; }
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   G = []; sel = ""; tx = []; $("gs").innerHTML = $("tb").innerHTML = $("ad").innerHTML = ""; $("pieno").hidden = $("vuoto").hidden = true;
-  admin = false; vista = "";
+  admin = false; vista = ""; let senza = false;
   if (nuovo) {
     const r = await sb.from("amministratori").select("user_id").eq("user_id", nuovo.id).maybeSingle();
     if (r.error) { utente = null; $("carica").firstChild.innerHTML = '<p>Il sito non risponde. Controlla la connessione.</p><p style="margin-top:14px"><button id="rip">Riprova</button></p>'; document.querySelectorAll("[data-v]").forEach((s) => s.hidden = s.id !== "carica"); $("rip").onclick = () => location.reload(); return; }
     admin = !!r.data;
-    if (!admin) { const c = await sb.from("clienti").select("nome").eq("user_id", nuovo.id).maybeSingle(); $("chi").textContent = c.data?.nome || nuovo.email; }
+    if (!admin) { const g = await sb.from("dispositivi").select("device_id").limit(1); senza = !g.error && !g.data.length; const c = await sb.from("clienti").select("nome").eq("user_id", nuovo.id).maybeSingle(); $("chi").textContent = c.data?.nome || nuovo.email; }
   }
   utente = nuovo;
   if (admin) $("chi").textContent = "Tutti i clienti";
   $("add").hidden = admin; $("mie").hidden = admin;
-  mostra(); if (utente) { ascolta(); usaQr(); }
+  mostra(); if (utente) { ascolta(); if (senza && !codiceQr && !admin && !recupero && passoGuida() < P_FATTO) apriGuida(); else usaQr(); }
 }
 function usaQr() {
   if (!utente || !codiceQr) return;
   const c = codiceQr;
   if (admin) { codiceQr = ""; mem.set("gs-codice", ""); $("q").value = c; location.hash = "gestione"; mostra(); cerca(); return; }
-  if (vista !== "incassi") { location.hash = "incassi"; mostra(); }
-  apriAggiungi(c);
+  if (recupero) return;
+  if (leggiJson("gs-mie", []).includes(c)) { codiceQr = ""; mem.set("gs-codice", ""); location.hash = "incassi"; mostra(); return; } // gia' aggiunta da questo telefono
+  if (passoGuida() < P_FATTO) return apriGuida(); // prima il WiFi, poi la gettoniera
+  vaiAggiungi();
 }
+function apriGuida(da = Math.max(P_ACCENDI, passoGuida())) { mem.set("gs-codice", codiceQr); location.hash = "tutorial"; mostra(); GS_PASSO(da); }
+function vaiAggiungi() { location.hash = "incassi"; mostra(); apriAggiungi(codiceQr); }
+addEventListener("gs-passo", (e) => { if (utente && !admin && vista === "tutorial" && e.detail > passoGuida()) mem.set("gs-guida", JSON.stringify({ c: codiceQr || "-", p: e.detail })); });
+addEventListener("gs-aggiungi", () => admin ? (location.hash = "gestione") : vaiAggiungi());
+$("gia").onclick = () => { mem.set("gs-guida", JSON.stringify({ c: codiceQr || "-", p: P_FATTO })); vaiAggiungi(); };
+$("dguida").onclick = (e) => { e.preventDefault(); codiceQr = soloCodice($("dc").value) || codiceQr; $("dlg").close(); apriGuida(P_ACCENDI); };
 let codaEntra = Promise.resolve();
 sb.auth.onAuthStateChange((ev, s) => {
   if (ev === "PASSWORD_RECOVERY") recupero = true;
@@ -218,10 +230,11 @@ document.addEventListener("visibilitychange", aggiorna);
 // ---------- aggiungi gettoniera ----------
 function apriAggiungi(c = "") { if ($("dlg").open) $("dlg").close(); $("dc").value = c.length === 8 ? cod(c) : c; $("dn").value = ""; $("derr").textContent = ""; $("dlg").showModal(); $(c ? "dn" : "dc").focus(); }
 $("add").onclick = $("add2").onclick = () => apriAggiungi(codiceQr);
-$("dlg").addEventListener("close", () => { codiceQr = ""; mem.set("gs-codice", ""); });
+$("dlg").addEventListener("close", () => { if (vista !== "tutorial") mem.set("gs-codice", ""); }); // Annulla: il codice resta solo finche' la pagina e' aperta
 invio("df", "derr", async () => {
   const r = ok(await sb.rpc("associa_gettoniera", { p_codice: $("dc").value, p_nome: $("dn").value }));
   if (!r.ok) no({ codice_sbagliato: "Codice non trovato. Controlla le lettere e i numeri sul cartoncino.", gia_associata: "Questa gettoniera è già collegata a un altro account.", troppi_tentativi: "Troppi tentativi. Riprova tra un'ora." }[r.errore]);
+  mem.set("gs-mie", JSON.stringify([...leggiJson("gs-mie", []), soloCodice($("dc").value)].slice(-200))); mem.set("gs-guida", ""); codiceQr = "";
   $("dlg").close(); avviso("Gettoniera aggiunta"); sel = ""; carica(RIGHE);
 });
 

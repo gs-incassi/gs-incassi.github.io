@@ -39,6 +39,7 @@
 
 <section id="tutorial" data-v hidden><div class="w">
   <div class="th"><a href="#benvenuto">Torna all'inizio</a><h1>Come iniziare, passo per passo</h1><p class="mut">Tieni vicino il cartoncino della gettoniera e la password del tuo WiFi.</p></div>
+  <div class="empty" id="tdentro" style="margin-bottom:18px" hidden><p><b>Ora collega la gettoniera al WiFi.</b> Segui le immagini, poi la aggiungi al tuo account.</p><button id="gia">È già collegata, aggiungila</button></div>
   <ol class="steps" id="steps" tabindex="0" aria-label="Passi del tutorial"></ol>
   <div class="ctl"><button id="prev">Indietro</button><div><div class="bar"><i id="pi"></i></div><p id="pn" class="mut" style="text-align:center;font-size:14px;margin-top:5px" aria-live="polite"></p></div><button class="pri" id="next">Avanti</button></div>
   <div class="end" id="tend"><a class="btn pri" href="#registrati">Crea il tuo account</a><a class="btn" href="#accedi">Ho già un account</a></div>
@@ -49,7 +50,7 @@
     <div><dt>Hai cambiato router o WiFi</dt><dd>Tieni premuto il tasto BOOT del modulo per 3 secondi e ripeti dal passo 4.</dd></div></dl></div>
 </div></section>
 
-<section id="registrati" data-v hidden><div class="w"><form class="form" id="freg"><a href="#benvenuto">Torna all'inizio</a><h1>Crea il tuo account</h1><p class="note" data-qr hidden>Abbiamo letto il codice della tua gettoniera. La aggiungiamo appena sei registrato.</p>
+<section id="registrati" data-v hidden><div class="w"><form class="form" id="freg"><a href="#benvenuto">Torna all'inizio</a><h1>Crea il tuo account</h1><p class="note" data-qr hidden>Abbiamo letto il codice della tua gettoniera. Dopo la registrazione ti mostriamo come collegarla al WiFi.</p>
   <label>Nome o attività<input id="rn" autocomplete="organization" maxlength="80" required></label><label>Email<input id="re" type="email" autocomplete="username" required></label><label>Scegli una password<input id="rp" type="password" autocomplete="new-password" minlength="8" required><small class="mut" style="font-weight:400">Almeno 8 caratteri</small></label>
   <p class="err" id="rerr" role="alert"></p><button class="pri">Registrati</button><p class="mut">Hai già un account? <a href="#accedi">Accedi</a></p></form></div></section>
 
@@ -84,7 +85,7 @@
   <p class="mut" id="qn" style="margin-top:12px" aria-live="polite"></p><div class="ad" id="ad"></div><div class="end"><button id="piu" hidden>Mostra altre</button></div></div></section>
 </main>
 
-<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt">Aggiungi gettoniera</h2><label>Codice sul cartoncino<input id="dc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required></label><label>Che nome vuoi darle?<input id="dn" maxlength="60" placeholder="Es. Lavatrice 1" required></label><p class="err" id="derr" role="alert"></p><button class="pri">Aggiungi</button><button type="button" data-x>Annulla</button></form></dialog>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt">Aggiungi gettoniera</h2><label>Codice sul cartoncino<input id="dc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required></label><label>Che nome vuoi darle?<input id="dn" maxlength="60" placeholder="Es. Lavatrice 1" required></label><p><a href="#tutorial" id="dguida">Non l'hai ancora collegata al WiFi? Guarda come si fa</a></p><p class="err" id="derr" role="alert"></p><button class="pri">Aggiungi</button><button type="button" data-x>Annulla</button></form></dialog>
 
 <dialog id="sp" aria-labelledby="st"><form id="sf"><h2 id="st">A chi la mandi?</h2><label>Nome e cognome<input id="s-nome" maxlength="80" required></label><label>Locale<input id="s-locale" maxlength="80"></label><label>Città<input id="s-citta" maxlength="60"></label><label>Telefono<input id="s-telefono" inputmode="tel" maxlength="30"></label><label>Note<input id="s-note" maxlength="200"></label><label class="chk" id="szl"><input type="checkbox" id="sz"><span>Cancella il mio WiFi dal modulo, così arriva pronto per il cliente (entro 1 minuto)</span></label><p class="err" id="serr" role="alert"></p><button class="pri">Salva</button><button type="button" data-x>Annulla</button></form></dialog>
 
@@ -108,5 +109,5 @@
 
 <div id="toast" role="status" hidden></div>
 <div id="stampa" class="foglio"></div>
-<script src="config.js"></script><script src="supabase.js"></script><script src="qrcode.js"></script><script src="tutorial.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="qrcode.js"></script><script src="tutorial.js?v=2"></script><script src="app.js?v=2"></script>
 </body></html>
